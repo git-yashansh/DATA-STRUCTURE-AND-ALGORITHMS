@@ -3,16 +3,30 @@ public:
     bool isAnagram(string s, string t) {
 
         if(s.size() != t.size()) return false;
-        sort(s.begin(),s.end());
-        sort(t.begin(),t.end());
+
+        int count[26] = {0};
+
         for(int i = 0;i<s.size();i++){
-            if(s[i] == t[i]){
-                continue;
-            }else{
+
+            count[s[i] - 'a']++;
+
+            count[t[i] -'a']--;
+
+
+        }
+
+        for(int i = 0;i<26;i++){
+            if(count[i] != 0){
                 return false;
             }
         }
-            return true;
+
+        return true;
         
     }
 };
+
+
+
+
+
